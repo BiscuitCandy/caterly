@@ -1,0 +1,11 @@
+packages:
+  - frontend
+  - web_api
+
+ignoredBuiltDependencies:
+  - prisma
+
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - '@prisma/engines'
+  - unrs-resolver

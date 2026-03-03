@@ -23,7 +23,7 @@ services:
       dockerfile: ./web_api/Dockerfile
     restart: always
     environment:
-      DATABASE_URL: "postgresql://postgres:postgres@cartly-database-1:5432/app_db"
+      DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/app_db"
     depends_on:
       database:
         condition: service_healthy

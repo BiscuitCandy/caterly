@@ -1,5 +1,6 @@
 // scripts/connect.ts
-import { PrismaClient } from '../generated/client';
+import 'dotenv/config';
+import { PrismaClient } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 const adapter = new PrismaPg({

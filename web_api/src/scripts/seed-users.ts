@@ -13,8 +13,16 @@ async function main() {
   // Example: seed two users
   await prisma.user.createMany({
     data: [
-      { email: 'alice@example.com', name: 'Alice' },
-      { email: 'bob@example.com', name: 'Bob' },
+      { email: 'alice@example.com', 
+      	firstName: 'Alice',
+      	lastName: 'A',
+      	phoneNo: '963',
+      	hashWord: 'AAlice' },
+      { email: 'bob@example.com', 
+      	firstName: 'Bob',
+      	lastName: 'B',
+      	phoneNo: '147',
+      	hashWord: 'BBob' },
     ],
     skipDuplicates: true, // optional, avoid errors if rerun
   });

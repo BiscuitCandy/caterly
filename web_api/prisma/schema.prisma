@@ -13,9 +13,13 @@ datasource db {
 }
 
 model User {
-  id	String	@id @default(uuid())
-  email	String	@unique
-  name	String?
+  id		String	@id @default(uuid())
+  email		String	@unique
+  phoneNo	String	@unique
+  firstName	String
+  lastName	String
+  hashWord	String
   createdAt	DateTime	@default(now())
   updatedAt	DateTime	@updatedAt	
+  deletedAt	DateTime?
 }

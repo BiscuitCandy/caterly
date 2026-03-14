@@ -8,5 +8,6 @@ ignoredBuiltDependencies:
 onlyBuiltDependencies:
   - '@nestjs/core'
   - '@prisma/engines'
+  - esbuild
   - sharp
   - unrs-resolver

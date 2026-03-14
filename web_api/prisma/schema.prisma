@@ -19,7 +19,208 @@ model User {
   firstName	String
   lastName	String
   hashWord	String
+  
   createdAt	DateTime	@default(now())
   updatedAt	DateTime	@updatedAt	
   deletedAt	DateTime?
+  
+  quoteRequests QuoteRequest[]
+  bookings      Booking[]
+  // reviews       Review[]
+}
+
+model VendorRequest {
+  id		String @id @default(uuid())
+  name		String
+  city		String
+  
+  contactName	String
+  contactNo	String
+  contactEmail	String
+  
+   vendorType	String
+   cuisines	String
+   dailyCapacity Int?
+   eventCapacity Int?
+   hasFssai	Boolean @default(false)
+   hasDeliverySupport Boolean @default(false)
+   notes	String
+   
+   status	Status @default(PENDING)
+   
+   createdAt	DateTime @default(now())
+   updatedAt	DateTime @updatedAt
+}
+
+model Vendor {
+  id             String   @id @default(uuid())
+  name           String
+  email          String?  @unique
+  phoneNo        String   @unique
+
+  addressLine1   String
+  addressLine2   String?
+  city           String
+  zipcode        Int
+
+  fssaiLicenseNo String
+  vendorType     VendorType
+  cuisineType    String
+  maxCapacity    Int
+
+  description    String?
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  representatives VendorRepresentative[]
+  menus           Menu[]
+  responses       QuoteResponse[]
+  bookings        Booking[]
+  // reviews         Review[]
+}
+
+model VendorRepresentative {
+  id       String @id @default(uuid())
+  name     String
+  email    String?
+  phoneNo  String
+
+  vendorId String
+  vendor   Vendor @relation(fields: [vendorId], references: [id])
+}
+
+model QuoteRequest {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id])
+
+  program       String
+  city          String
+  eventType     EventType
+
+  startDate     DateTime
+  startTime     DateTime
+
+  headcount     Int
+  mealType      MealType
+  serviceType   ServiceType
+
+  preferences   String?
+  comments      String?
+
+  budgetTotal   Float?
+  budgetPerHead Float?
+
+  contactName   String
+  contactPhone  String
+  contactEmail  String
+  contactAddress String
+
+  status        Status @default(PENDING)
+
+  createdAt     DateTime @default(now())
+
+  responses     QuoteResponse[]
+}
+
+model QuoteResponse {
+  id           String  @id @default(uuid())
+
+  quoteId      String
+  vendorId     String
+
+  quote        QuoteRequest @relation(fields: [quoteId], references: [id])
+  vendor       Vendor       @relation(fields: [vendorId], references: [id])
+
+  pricePerHead Float
+  totalPrice   Float
+
+  message      String?
+  validUntil   DateTime?
+
+  status       ResponseStatus @default(SENT)
+
+  createdAt    DateTime @default(now())
+}
+
+model Booking {
+  id        String @id @default(uuid())
+
+  userId    String
+  vendorId  String
+  quoteId   String
+
+  user      User         @relation(fields: [userId], references: [id])
+  vendor    Vendor       @relation(fields: [vendorId], references: [id])
+  // quote     QuoteRequest @relation(fields: [quoteId], references: [id])
+
+  eventDate DateTime
+  headcount Int
+
+  totalPrice Float
+
+  status BookingStatus @default(CONFIRMED)
+
+  createdAt DateTime @default(now())
+}
+
+model Menu {
+  id        String @id @default(uuid())
+
+  vendorId  String
+  vendor    Vendor @relation(fields: [vendorId], references: [id])
+
+  name      String
+  description String?
+
+  pricePerPlate Float?
+
+  createdAt DateTime @default(now())
+}
+
+enum VendorType {
+  CATERER
+  RESTAURANT
+  CLOUD_KITCHEN
+}
+
+enum EventType {
+  WEDDING
+  CORPORATE
+  BIRTHDAY
+  PRIVATE_PARTY
+  OTHER
+}
+
+enum MealType {
+  BREAKFAST
+  LUNCH
+  DINNER
+  SNACKS
+}
+
+enum ServiceType {
+  BUFFET
+  PLATED
+  LIVE_COUNTER
+}
+
+enum Status {
+  PENDING
+  RESPONDED
+  CLOSED
+}
+
+enum ResponseStatus {
+  SENT
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+enum BookingStatus {
+  CONFIRMED
+  COMPLETED
+  CANCELLED
 }

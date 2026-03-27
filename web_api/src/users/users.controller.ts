@@ -17,10 +17,11 @@ export class UsersController {
     return this.usersService.findByEmail(email);
   }
   
-  @Post()
-  async addNewUser(@Body() body: NewUserDTO) {
-    const newUser = await this.usersService.addNewUser(body);
-    return { success: true, user: newUser };
+  @Post('registerUser')
+  async registerUser(@Body() body: NewUserDTO) {
+    console.log(body);
+    const newUser = await this.usersService.registerUser(body);
+    return newUser;
   }
   
 }

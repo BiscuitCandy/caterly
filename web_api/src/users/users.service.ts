@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { NewUserDTO } from './dto/newuser.dto';
-import { LoginUserDTO } from './dto/loginuser.dto';
-import { EmailLoginUserDTO } from './dto/emailloginuser.dto';
-import { PhoneNoLoginUserDTO } from './dto/phonenologinuser.dto';
+// import { LoginUserDTO } from './dto/loginuser.dto';
+// import { EmailLoginUserDTO } from './dto/emailloginuser.dto';
+// import { PhoneNoLoginUserDTO } from './dto/phonenologinuser.dto';
 import * as bcrypt from 'bcryptjs';
 
 @Injectable()
@@ -20,16 +20,38 @@ export class UsersService {
     }
   }
 
-  async findByEmail(email: string) {
+  async findById(id: string) {
     try {
       return await this.prisma.user.findUnique({
-        where: { email },
+        where: { id },
         select: {
+          id: true,
           email: true,
           firstName: true,
           lastName: true,
           phoneNo: true,
           hashWord: true,
+          role: true,
+        },
+      });
+    } catch (error) {
+      console.error('Error finding user by email:', error);
+      return null; // Return null on error, handled in the calling function
+    }
+  }
+
+  async findByEmail(email: string) {
+    try {
+      return await this.prisma.user.findUnique({
+        where: { email },
+        select: {
+          id: true,
+          email: true,
+          firstName: true,
+          lastName: true,
+          phoneNo: true,
+          hashWord: true,
+          role: true,
         },
       });
     } catch (error) {
@@ -43,11 +65,13 @@ export class UsersService {
       return await this.prisma.user.findUnique({
         where: { phoneNo },
         select: {
+          id: true,
           email: true,
           firstName: true,
           lastName: true,
           phoneNo: true,
           hashWord: true,
+          role: true,
         },
       });
     } catch (error) {

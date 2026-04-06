@@ -12,6 +12,11 @@ datasource db {
   provider = "postgresql"
 }
 
+enum ROLE {
+  USER
+  ADMIN
+}
+
 model User {
   id		String	@id @default(uuid())
   email		String	@unique
@@ -19,6 +24,7 @@ model User {
   firstName	String
   lastName	String
   hashWord	String
+  role      ROLE @default(USER)
   createdAt	DateTime	@default(now())
   updatedAt	DateTime	@updatedAt	
   deletedAt	DateTime?

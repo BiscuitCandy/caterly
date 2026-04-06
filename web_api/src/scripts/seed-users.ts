@@ -1,6 +1,6 @@
 // scripts/seed-users.ts
 import 'dotenv/config';
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient, ROLE } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 const adapter = new PrismaPg({
@@ -10,7 +10,7 @@ const adapter = new PrismaPg({
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
-  // Example: seed two users
+  // Example: seed users
   await prisma.user.createMany({
     data: [
       { email: 'alice@example.com', 
@@ -23,6 +23,12 @@ async function main() {
       	lastName: 'B',
       	phoneNo: '147',
       	hashWord: 'BBob' },
+      { email: 'adminn@example.com', 
+      	firstName: 'Admin',
+      	lastName: 'N',
+      	phoneNo: '14157',
+      	hashWord: 'AAdmin',
+        role: ROLE.ADMIN },
     ],
     skipDuplicates: true, // optional, avoid errors if rerun
   });
